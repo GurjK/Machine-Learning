@@ -44,6 +44,16 @@ where $\widehat{\sigma}^2(\boldsymbol{x}) \triangleq \sigma^2+\boldsymbol{x}^{\t
 Some cases can't compute $p(w|D)$ therefore we compute a point estimate as follows: $$p\left(y \mid \boldsymbol{x}, \mathcal{D}, \sigma^2\right)=\int \mathcal{N}\left(y \mid \boldsymbol{x}^{\top} \boldsymbol{w}, \sigma^2\right) \delta(\boldsymbol{w}-\hat{\boldsymbol{w}}) d \boldsymbol{w}=p\left(y \mid \boldsymbol{x}^{\top} \hat{\boldsymbol{w}}, \sigma^2\right)$$
 - This is a constant and independent of the data
 
+
+Given prior $w \sim \mathcal{N}\left(m_0, S_0\right)$ and likelihood $y=X w+\epsilon, \epsilon \sim \mathcal{N}\left(0, \sigma^2 I\right)$ :
+
+$$
+\Lambda_N=S_0^{-1}+\frac{1}{\sigma^2} X^{\top} X, \quad S_N=\Lambda_N^{-1}, \quad m_N=S_N\left(S_0^{-1} m_0+\frac{1}{\sigma^2} X^{\top} y\right)
+$$
+
+This is just Bayes' rule for Gaussians: precisions add, and the mean is the precision-weighted combination.
+
+
 Why Center the Data?
 - Correlation between parameters causes computational difficulties
 	- To understand why this happens, note that each data point induces a likelihood function corresponding to a line which goes through that data point. When we look at all the data together, we see that predictions with maximum likelihood must correspond to lines that go through the mean of the data, $(\bar{x}, \bar{y})$. There are many such lines, but if we increase the slope, we must decrease the intercept. Thus we can think of the set of high probability lines as spinning around the data mean, like a wheel of fortune. ${ }^5$ This correlation between $w_0$ and $w_1$ is why the posterior has the form of a diagonal line. (The Gaussian prior converts this into an elongated ellipse, but the posterior correlation still persists until the sample size causes the posterior to shrink to a point.)
