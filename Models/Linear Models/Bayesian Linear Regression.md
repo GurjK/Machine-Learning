@@ -23,6 +23,11 @@ p\left(\boldsymbol{w} \mid \mathbf{X}, \boldsymbol{y}, \sigma^2\right) & \propto
 \end{aligned}
 $$
 - where $\widehat{\boldsymbol{w}}$ is the posterior mean, and $\widehat{\boldsymbol{\Sigma}}$ is the posterior covariance.
+- w̆: our prior belief about the coefficients.
+- $\breve{\Sigma}$ : our prior uncertainty about the coefficients.
+- $p(w \mid X, y)=\mathcal{N}(\hat{w}, \hat{\Sigma})$
+	- poserior mean and posterior covariance
+- Precision is the inverse of variance/covariance
 
 #### Computing the Posterior Predictive
 
