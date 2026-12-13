@@ -54,6 +54,18 @@ How to deal with MultiCollinearity?
 - We might see that value of knowing one variable means that other variable is worthless based on coefficients but if we simply rerun with different data we would get opposite conclusiomn
 
 
+**Special Case of Ridge Regression**
+
+Assume we set $\check{w}=0$ and $\check{\Sigma}=\tau^2 I$. Then this means
+- We assume our prior coefficents are centered around 0
+- All coefficients have the same prior variance
+- The coefficients are independent under prior
+
+This leads exactly to $\hat{w}_{\text {ridge }}=\left(X^{\top} X+\lambda I\right)^{-1} X^{\top} y$
+- small prior variance $\tau^2$ means higher $\lambda$
+
+Ridge regression is equivalent to finding the posterior mean (and mode) under a zero-centered isotropic Gaussian prior. In other words, the L2 penalty in ridge regression has a probabilistic interpretation: it expresses our prior belief that large coefficients are less likely.
+
 
 ##### ARD
 Automatic Relevancy Determination or Sparse Bayesian Learning
